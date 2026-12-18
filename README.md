@@ -8,11 +8,11 @@ the web UI, `fprime-cli`, and the integration test API. It may change.
 
 ```
 pip install fprime-gds-cfdp
-fprime-gds --file-transfer-selection cfdp --cfdp-local-eid LOCAL_EID --cfdp-remote-eid REMOTE_EID
+fprime-gds --filetransfer-selection cfdp --cfdp-local-eid LOCAL_EID --cfdp-remote-eid REMOTE_EID
 ```
 
 `LOCAL_EID` is the entity id of the GDS and `REMOTE_EID` is CfdpManager's `LocalEid` parameter. Downlinks must be sent
-to `LOCAL_EID`: PDUs for other entities are discarded. Without `--file-transfer-selection cfdp` the GDS keeps using the F´
+to `LOCAL_EID`: PDUs for other entities are discarded. Without `--filetransfer-selection cfdp` the GDS keeps using the F´
 file protocol.
 
 ## Behavior

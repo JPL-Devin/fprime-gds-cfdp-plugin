@@ -1,8 +1,8 @@
 """
 cfdp.py:
 
-Experimental CFDP class 1 (unacknowledged) file uplink and downlink: a "file_transfer" plugin of the F Prime GDS,
-selected by --file-transfer-selection cfdp. The uplinker and downlinker replace those of the F Prime file protocol and
+Experimental CFDP class 1 (unacknowledged) file uplink and downlink: a "filetransfer" plugin of the F Prime GDS,
+selected by --filetransfer-selection cfdp. The uplinker and downlinker replace those of the F Prime file protocol and
 exchange CFDP PDUs (encoded and decoded by spacepackets) with a deployment running Svc.Ccsds.CfdpManager. Class 1 has no
 acknowledgements nor retransmissions, thus a transfer is three steps: a metadata PDU, the file data PDUs, and an EOF PDU
 carrying the file checksum.
@@ -297,10 +297,10 @@ class CfdpFiling(Filing):
     def check_arguments(cls, local_eid, remote_eid) -> None:
         """Both entity ids are required"""
         if local_eid is None or remote_eid is None:
-            raise ValueError("--cfdp-local-eid and --cfdp-remote-eid are required with --file-transfer-selection cfdp")
+            raise ValueError("--cfdp-local-eid and --cfdp-remote-eid are required with --filetransfer-selection cfdp")
 
     @classmethod
     @gds_plugin_implementation
-    def register_file_transfer_plugin(cls):
+    def register_filetransfer_plugin(cls):
         """Register this plugin"""
         return cls

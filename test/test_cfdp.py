@@ -244,10 +244,10 @@ def test_pipeline_wiring(tmp_path):
         def data_callback(self, data, sender=None):
             self.sent = data
 
-    system = Plugins(["file_transfer"])
-    arguments = ["--file-transfer-selection", "cfdp", "--cfdp-local-eid", "1", "--cfdp-remote-eid", "42"]
+    system = Plugins(["filetransfer"])
+    arguments = ["--filetransfer-selection", "cfdp", "--cfdp-local-eid", "1", "--cfdp-remote-eid", "42"]
     ParserBase.parse_args([PluginArgumentParser(system)], arguments=arguments)
-    filing, encoder, decoder, sender = system.get_selected_class("file_transfer")(), FileEncoder(), FileDecoder(), Sender()
+    filing, encoder, decoder, sender = system.get_selected_class("filetransfer")(), FileEncoder(), FileDecoder(), Sender()
     assert type(filing) is CfdpFiling
     encoder.register(sender)
     filing.setup_file_handling(str(tmp_path), encoder, decoder, Distributor(), None)
