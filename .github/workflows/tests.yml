@@ -1,0 +1,25 @@
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.14"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      # Until file transfer plugins are released in fprime-gds, install the branch that adds them
+      - run: pip install "fprime-gds @ git+https://github.com/JPL-Devin/fprime-gds@devin/1797628098-file-handling-plugin"
+      - run: pip install -e ".[test]"
+      - run: pytest
